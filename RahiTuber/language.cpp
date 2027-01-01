@@ -681,6 +681,8 @@ void InitLangEN()
 	SetLangStr("anim.SyncTT", "Syncronises playback of all animated sprites in this layer");
 	SetLangStr("anim.Loop", "Loop");
 	SetLangStr("anim.LoopTT", "Whether to loop the animation continously");
+	SetLangStr("anim.PauseOnHidden", "Pause When Inactive");
+	SetLangStr("anim.PauseOnHiddenTT", "Pause playback of sprite when not the active sprite\nResume from paused point when re-activated");
 
 	SetLangStr("offset.PopupTitle", "Offset Setup");
 	SetLangStr("offset.IdleOffset", "Offset from Idle Sprite");

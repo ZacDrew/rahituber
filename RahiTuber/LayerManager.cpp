@@ -8024,6 +8024,7 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 			_animFCount = anim.FrameCount();
 			_animFPS = anim.FPS();
 			_animLoop = anim._loop;
+			_animPauseOnHidden = anim._pauseOnHidden;
 			anim._frameSizeSetting = { anim.Size().x, anim.Size().y };
 		}
 		else
@@ -8092,6 +8093,13 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 		}
 		ToolTip(LangCStr("anim.LoopTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
+		bool pause = _animPauseOnHidden;
+		if (ImGui::Checkbox(LangCStr("anim.PauseOnHidden"), &pause))
+		{
+			_animPauseOnHidden = pause;
+		}
+		ToolTip(LangCStr("anim.PauseOnHiddenTT"), &_pLayerMan->_appConfig->_hoverTimer);
+
 		ImGui::Separator();
 
 		if (LesserButton(LangCStr("common.Cancel")))
@@ -8105,6 +8113,7 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 		{
 			anim.SetAttributes(_animFCount, _animGrid[0], _animGrid[1], _animFPS, anim._frameSizeSetting );
 			anim._loop = _animLoop;
+			anim._pauseOnHidden = _animPauseOnHidden;
 			open = false;
 			ImGui::CloseCurrentPopup();
 		}
@@ -8161,7 +8170,10 @@ void LayerManager::LayerInfo::SyncAnims(bool sync)
 		for (auto& sp : _sprites)
 		{
 			if (sp.first == SP_IDLE)
+			{
+				_sprites[SP_IDLE]->SetSyncParent(true);
 				continue;
+			}	
 
 			_sprites[SP_IDLE]->AddSync(sp.second.get());
 		}

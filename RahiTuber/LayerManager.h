@@ -380,6 +380,7 @@ public:
 
 		bool _animsSynced = false;
 		bool _animLoop = true;
+		bool _animPauseOnHidden = false;
 		bool _restartAnimsOnVisible = false;
 
 		void AnimPopup(SpriteSheet& anim, bool& open, bool& oldOpen);

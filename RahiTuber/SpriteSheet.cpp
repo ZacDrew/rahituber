@@ -28,10 +28,12 @@ void SpriteSheet::Draw(sf::RenderTarget* target, const sf::RenderStates& states)
 				_sprite.setTextureRect(_frameRects[_currentFrame]);
 			}
 		}
-	}
-	
+	}		
+
 	if (_visible)
 	{
+		SpriteSheet::Play();
+
 		if (_spriteUnloaded)
 			ReloadTexture();
 
@@ -48,6 +50,10 @@ void SpriteSheet::Draw(sf::RenderTarget* target, const sf::RenderStates& states)
 		{
 			UnloadTexture();
 		}
+	}
+	else if (!_visible && _pauseOnHidden && !_syncParent) 
+	{
+		SpriteSheet::Pause();
 	}
 }
 

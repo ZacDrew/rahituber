@@ -120,8 +120,10 @@ public:
 			spr->_synced = false;
 
 		_syncChildren.clear();
+		_syncParent = false;
 	}
 
+	inline void SetSyncParent(bool syncParent) { _syncParent = syncParent; }
 	inline bool IsSynced() { return _synced; }
 
 	inline void UnloadIfUnused(int loadTimeout = 0) 
@@ -146,6 +148,7 @@ public:
 
 	bool _visible = true;
 	bool _loop = true;
+	bool _pauseOnHidden = false;
 
 	sf::Vector2f _offsetFromIdle = {0.f, 0.f};
 	sf::Vector2f _preCropSize = {0.f, 0.f};
@@ -170,6 +173,7 @@ private:
 
 	bool _synced = false;
 
+	bool _syncParent = false;
 	std::vector<SpriteSheet*> _syncChildren;
 
 	sf::Texture* _tex = nullptr;
