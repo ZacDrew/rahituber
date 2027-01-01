@@ -6061,7 +6061,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 					ImGui::TableNextColumn();
 
 					ImGui::AlignTextToFramePadding();
-					SpriteSelectGUI(SP_IDLE, imgBtnWidth, animBtnWidth, btnColor, uiScale);
+					SpriteSelectGUI(SP_IDLE, style, imgBtnWidth, animBtnWidth, btnColor, uiScale);
 
 					checkboxPos = ImGui::GetCursorPosY();
 
@@ -6070,7 +6070,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 					if (_swapWhenTalking)
 					{
 						ImGui::AlignTextToFramePadding();
-						SpriteSelectGUI(SP_TALK, imgBtnWidth, animBtnWidth, btnColor, uiScale);
+						SpriteSelectGUI(SP_TALK, style, imgBtnWidth, animBtnWidth, btnColor, uiScale);
 					}
 
 					ImGui::TableNextColumn();
@@ -6081,11 +6081,11 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 						ImGui::AlignTextToFramePadding();
 						ImGui::Text(LangCStr(g_spriteNames[SP_BLINK]));
-						SpriteSelectGUI(SP_BLINK, blinkBtnSize, animBtnWidth, btnColor, uiScale, true);
+						SpriteSelectGUI(SP_BLINK, style, blinkBtnSize, animBtnWidth, btnColor, uiScale, true);
 
 						if (_blinkWhileTalking)
 						{
-							SpriteSelectGUI(SP_TALKBLINK, blinkBtnSize, animBtnWidth, btnColor, uiScale, true);
+							SpriteSelectGUI(SP_TALKBLINK, style, blinkBtnSize, animBtnWidth, btnColor, uiScale, true);
 							checkboxPos = ImGui::GetCursorPosY() - ImGui::GetFrameHeightWithSpacing();
 						}
 					}
@@ -6249,15 +6249,15 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							ImGui::TableNextColumn();
 							ImGui::TableNextColumn();
 							// A vowel
-							SpriteSelectGUI(SP_PH_A, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_PH_A, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::TableNextColumn();
 							// E vowel
-							SpriteSelectGUI(SP_PH_E, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_PH_E, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::TableNextColumn();
 							// S sibilance
-							SpriteSelectGUI(SP_PH_S, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_PH_S, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::EndTable();
 						}
@@ -6272,11 +6272,11 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							ImGui::TableNextColumn();
 							ImGui::TableNextColumn();
 							// P/B plosive
-							SpriteSelectGUI(SP_PH_P, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_PH_P, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::TableNextColumn();
 							// P/B plosive
-							SpriteSelectGUI(SP_PH_W, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_PH_W, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::EndTable();
 						}
@@ -6296,7 +6296,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 					ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, { 1,1 });
 
-					SpriteSelectGUI(SP_SCREAM, imgBtnWidth, animBtnWidth, btnColor, uiScale);
+					SpriteSelectGUI(SP_SCREAM, style, imgBtnWidth, animBtnWidth, btnColor, uiScale);
 
 					if (_usePhonemes)
 					{
@@ -6311,15 +6311,15 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							ImGui::TableNextColumn();
 							ImGui::TableNextColumn();
 							// A vowel
-							SpriteSelectGUI(SP_SC_PH_A, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_SC_PH_A, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::TableNextColumn();
 							// E vowel
-							SpriteSelectGUI(SP_SC_PH_E, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_SC_PH_E, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::TableNextColumn();
 							// S sibilance
-							SpriteSelectGUI(SP_SC_PH_S, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_SC_PH_S, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::EndTable();
 						}
@@ -6334,11 +6334,11 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							ImGui::TableNextColumn();
 							ImGui::TableNextColumn();
 							// P/B plosive
-							SpriteSelectGUI(SP_SC_PH_P, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_SC_PH_P, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::TableNextColumn();
 							// P/B plosive
-							SpriteSelectGUI(SP_SC_PH_W, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
+							SpriteSelectGUI(SP_SC_PH_W, style, smlImageBtnWidth, animBtnWidth, btnColor, uiScale, false, !_separatePhonemeTints);
 
 							ImGui::EndTable();
 						}
@@ -7841,7 +7841,7 @@ void LayerManager::LayerInfo::DrawRenamePopupGUI()
 	}
 }
 
-void LayerManager::LayerInfo::SpriteSelectGUI(SpriteType UISprite, float imgBtnWidth, float animBtnWidth, sf::Color& btnColor, float uiScale, bool minimised, bool disableTint)
+void LayerManager::LayerInfo::SpriteSelectGUI(SpriteType UISprite, ImGuiStyle& style, float imgBtnWidth, float animBtnWidth, sf::Color& btnColor, float uiScale, bool minimised, bool disableTint)
 {
 
 	std::string spriteTitle = LangCStr(g_spriteNames[UISprite]);
@@ -7870,7 +7870,7 @@ void LayerManager::LayerInfo::SpriteSelectGUI(SpriteType UISprite, float imgBtnW
 		ImGui::PushID(animID.c_str()); {
 			_sprites[UISprite].spriteOpen |= ImGui::ImageButton(animID.c_str(), *_animIcon, sf::Vector2f(animBtnWidth, animBtnWidth), sf::Color::Transparent, btnColor);
 			ToolTip(LangCStr("sprite.AnimBtnTT"), &_pLayerMan->_appConfig->_hoverTimer);
-			AnimPopup(*_sprites[UISprite], _sprites[UISprite].spriteOpen, _sprites[UISprite].oldSpriteOpen);
+			AnimPopup(*_sprites[UISprite], _sprites[UISprite].spriteOpen, _sprites[UISprite].oldSpriteOpen, style);
 		}ImGui::PopID();
 
 		offsetBtnPos.y += ImGui::GetFrameHeightWithSpacing() * 1.2;
@@ -8005,7 +8005,7 @@ void LayerManager::LayerInfo::DrawThresholdBar(float thresholdLevel, float thres
 	drawList->AddRectFilled(thresholdBarTL, thresholdBarBR, ImColor(200, 150, 80));
 }
 
-void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& oldOpen)
+void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& oldOpen, ImGuiStyle& style)
 {
 	float uiScale = _pLayerMan->_appConfig->scalingFactor;
 
@@ -8025,6 +8025,9 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 			_animFPS = anim.FPS();
 			_animLoop = anim._loop;
 			_animPauseOnHidden = anim._pauseOnHidden;
+			_animPauseDuration = anim._pauseDuration;
+			_animRestartAfterDuration = anim._restartAfterDuration;
+
 			anim._frameSizeSetting = { anim.Size().x, anim.Size().y };
 		}
 		else
@@ -8093,12 +8096,30 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 		}
 		ToolTip(LangCStr("anim.LoopTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-		bool pause = _animPauseOnHidden;
-		if (ImGui::Checkbox(LangCStr("anim.PauseOnHidden"), &pause))
-		{
-			_animPauseOnHidden = pause;
-		}
-		ToolTip(LangCStr("anim.PauseOnHiddenTT"), &_pLayerMan->_appConfig->_hoverTimer);
+
+		ImGui::BeginDisabled(anim.IsSynced() || anim.isSyncParent());
+
+			bool pause = _animPauseOnHidden;
+			if (ImGui::Checkbox(LangCStr("anim.PauseOnHidden"), &pause))
+			{
+				_animPauseOnHidden = pause;
+			}
+			ToolTip(LangCStr("anim.PauseOnHiddenTT"), &_pLayerMan->_appConfig->_hoverTimer);
+
+			if (_animPauseOnHidden) 
+			{
+				AddResetButton("PauseDuration", _animPauseDuration, -1.f, _pLayerMan->_appConfig, &style);
+				FloatSliderDrag(LangCStr("anim.PauseDuration", true), &_animPauseDuration, 0.0, 300.f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+				ToolTip(LangCStr("anim.PauseDurationTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
+
+				bool restart = _animRestartAfterDuration;
+				if (ImGui::Checkbox(LangCStr("anim.RestartAfterDuration"), &restart))
+				{
+					_animRestartAfterDuration = restart;
+				}
+				ToolTip(LangCStr("anim.RestartAfterDurationTT"), &_pLayerMan->_appConfig->_hoverTimer);
+			}
+		ImGui::EndDisabled();
 
 		ImGui::Separator();
 
@@ -8114,6 +8135,8 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 			anim.SetAttributes(_animFCount, _animGrid[0], _animGrid[1], _animFPS, anim._frameSizeSetting );
 			anim._loop = _animLoop;
 			anim._pauseOnHidden = _animPauseOnHidden;
+			anim._pauseDuration = _animPauseDuration;
+			anim._restartAfterDuration = _animRestartAfterDuration;
 			open = false;
 			ImGui::CloseCurrentPopup();
 		}

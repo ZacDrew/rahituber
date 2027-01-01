@@ -33,6 +33,7 @@ void SpriteSheet::Draw(sf::RenderTarget* target, const sf::RenderStates& states)
 	if (_visible)
 	{
 		SpriteSheet::Play();
+		_pauseDurationFinished = false;
 
 		if (_spriteUnloaded)
 			ReloadTexture();
@@ -51,9 +52,25 @@ void SpriteSheet::Draw(sf::RenderTarget* target, const sf::RenderStates& states)
 			UnloadTexture();
 		}
 	}
-	else if (!_visible && _pauseOnHidden && !_syncParent) 
+	
+	if (_pauseOnHidden && 
+		!_visible && 
+		!_syncParent // avoid pausing sprites when they are synced
+	) 
 	{
-		SpriteSheet::Pause();
+		if (_playing && !_pauseDurationFinished) // not yet paused
+		{
+			SpriteSheet::Pause();
+			_pauseTimer.restart();
+		}
+
+		// if pause duration exists and is exceeded, end the pause
+		if (_pauseDuration != -1.f &&
+			_pauseDuration < _pauseTimer.getElapsedTime().asSeconds())
+		{
+			_pauseDurationFinished = true;
+			_restartAfterDuration ? Restart() : Play();
+		}
 	}
 }
 

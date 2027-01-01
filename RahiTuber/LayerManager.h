@@ -367,7 +367,7 @@ public:
 
 		void DrawRenamePopupGUI();
 
-		void SpriteSelectGUI(SpriteType UISprite, float imgBtnWidth, float animBtnWidth, sf::Color& btnColor, float uiScale, bool minimised = false, bool disableTint = false);
+		void SpriteSelectGUI(SpriteType UISprite, ImGuiStyle& style, float imgBtnWidth, float animBtnWidth, sf::Color& btnColor, float uiScale, bool minimised = false, bool disableTint = false);
 
 		void ImageBrowsePreviewBtn(bool& openFlag, const char* btnname, float imgBtnWidth, std::string& path, SpriteSheet* sprite);
 
@@ -381,9 +381,12 @@ public:
 		bool _animsSynced = false;
 		bool _animLoop = true;
 		bool _animPauseOnHidden = false;
+		float _animPauseDuration = -1.f;
+		bool _animRestartAfterDuration = false;
+
 		bool _restartAnimsOnVisible = false;
 
-		void AnimPopup(SpriteSheet& anim, bool& open, bool& oldOpen);
+		void AnimPopup(SpriteSheet& anim, bool& open, bool& oldOpen, ImGuiStyle& style);
 
 		void OffsetPopup(SpriteSheet& sprite, bool& open, bool& oldOpen);
 
@@ -975,6 +978,9 @@ private:
 		animElement->SetAttribute("fps", anim.FPS());
 		animElement->SetAttribute("fCount", fcount);
 		animElement->SetAttribute("loop", anim._loop);
+		animElement->SetAttribute("pauseOnHidden", anim._pauseOnHidden);
+		animElement->SetAttribute("pauseDuration", anim._pauseDuration);
+		animElement->SetAttribute("restartAfterDuration", anim._restartAfterDuration);
 	}
 
 	inline void LoadAnimInfo(tinyxml2::XMLElement* parent, tinyxml2::XMLDocument* doc, const char* animName, SpriteSheet& anim)
@@ -996,6 +1002,9 @@ private:
 		animElement->QueryAttribute("frameH", &frame[1]);
 		animElement->QueryAttribute("fps", &fps);
 		animElement->QueryAttribute("loop", &anim._loop);
+		animElement->QueryAttribute("pauseOnHidden", &anim._pauseOnHidden);
+		animElement->QueryAttribute("pauseDuration", &anim._pauseDuration);
+		animElement->QueryAttribute("restartAfterDuration", &anim._restartAfterDuration);
 
 		anim.SetAttributes(fCount, grid[0], grid[1], fps, { frame[0], frame[1] });
 	}

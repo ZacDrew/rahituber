@@ -678,11 +678,15 @@ void InitLangEN()
 	SetLangStr("anim.FrameSize", "Frame Size (auto = [-1,-1])");
 	SetLangStr("anim.FrameSizeTT", "The size of each animation frame (set to -1,-1 to calculate automatically)");
 	SetLangStr("anim.Sync", "Sync Playback");
-	SetLangStr("anim.SyncTT", "Syncronises playback of all animated sprites in this layer");
+	SetLangStr("anim.SyncTT", "Syncronises playback of all animated sprites in this layer\n(disables pause functions)");
 	SetLangStr("anim.Loop", "Loop");
 	SetLangStr("anim.LoopTT", "Whether to loop the animation continously");
 	SetLangStr("anim.PauseOnHidden", "Pause When Inactive");
 	SetLangStr("anim.PauseOnHiddenTT", "Pause playback of sprite when not the active sprite\nResume from paused point when re-activated");
+	SetLangStr("anim.PauseDuration", "Pause Duration");
+	SetLangStr("anim.PauseDurationTT", "Sets how long the pause lasts before resuming\n(Type -1 indefinite pause)");
+	SetLangStr("anim.RestartAfterDuration", "Restart anim after the pause duration");
+	SetLangStr("anim.RestartAfterDurationTT", "Restarts the anim when the pause duration ends");
 
 	SetLangStr("offset.PopupTitle", "Offset Setup");
 	SetLangStr("offset.IdleOffset", "Offset from Idle Sprite");

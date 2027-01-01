@@ -124,6 +124,7 @@ public:
 	}
 
 	inline void SetSyncParent(bool syncParent) { _syncParent = syncParent; }
+	inline bool isSyncParent() { return _syncParent; }
 	inline bool IsSynced() { return _synced; }
 
 	inline void UnloadIfUnused(int loadTimeout = 0) 
@@ -149,6 +150,8 @@ public:
 	bool _visible = true;
 	bool _loop = true;
 	bool _pauseOnHidden = false;
+	float _pauseDuration = -1.f;
+	bool _restartAfterDuration = false;
 
 	sf::Vector2f _offsetFromIdle = {0.f, 0.f};
 	sf::Vector2f _preCropSize = {0.f, 0.f};
@@ -186,5 +189,7 @@ private:
 	bool _spriteLoadFinished = false;
 	std::thread* _loadingThread = nullptr;
 
+	sf::Clock _pauseTimer;
+	bool _pauseDurationFinished = false;
 };
 
